@@ -1,0 +1,43 @@
+<div class="products-container">
+  <h1>Our Products</h1>
+  
+  <div class="filter-section">
+    <h2>Filter by Category</h2>
+    <div class="filter-buttons">
+      <button 
+        *ngFor="let category of categories" 
+        (click)="filterByCategory(category)"
+        [class.active]="selectedCategory === category"
+        class="filter-btn"
+      >
+        {{ category }}
+      </button>
+    </div>
+  </div>
+  
+  <div class="products-grid">
+    <div 
+      *ngFor="let product of filteredProducts" 
+      class="product-card"
+    >
+      <div class="product-image">
+        <div class="image-placeholder">{{ product.name.charAt(0) }}</div>
+      </div>
+      <div class="product-info">
+        <h3>{{ product.name }}</h3>
+        <p class="product-description">{{ product.description }}</p>
+        <div class="product-meta">
+          <span class="category">{{ product.category }}</span>
+          <span class="price">${{ product.price }}</span>
+        </div>
+        <button class="add-to-cart-btn" (click)="addToCart(product)">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <div *ngIf="filteredProducts.length === 0" class="no-products">
+    <p>No products found in this category.</p>
+  </div>
+</div>
